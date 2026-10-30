@@ -64,7 +64,10 @@ def sources():
     lv_src = os.path.join(LVGL, "src")
     if not os.path.isdir(lv_src):
         sys.exit("third_party/lvgl is empty: run `git submodule update --init`")
-    for dp, _, fs in os.walk(lv_src):
+    # Link order changes the binary: walk directories in sorted order everywhere
+    # (Windows already lists them that way, Linux does not).
+    for dp, ds, fs in os.walk(lv_src):
+        ds.sort()
         out += sorted(os.path.join(dp, f) for f in fs if f.endswith(".c"))
     return out
 
