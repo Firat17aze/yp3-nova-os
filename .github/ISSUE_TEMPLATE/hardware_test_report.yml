@@ -1,0 +1,56 @@
+name: Hardware test report
+description: Report what happened on a real SL6801 player (successes and failures are both valuable)
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You run physical tests at your own risk.** Read SECURITY.md first.
+        Never attach firmware images, packages, dumps or your DBROOT. Redact USB serial numbers and Bluetooth addresses.
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Commit and SHA-256 of build/fw/nova_fw.bin (or name of the probe)
+    validations:
+      required: true
+  - type: textarea
+    id: stock
+    attributes:
+      label: Stock firmware check
+      description: Output of `python tools/host/verify_stock.py <your dump>` (it prints no personal data)
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: Install method
+      placeholder: SD-card update / vendor PC tool / other
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: Step by step, including which physical keys you pressed and when.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What you observed
+      description: Screen contents, colours, timings (e.g. "reboot after ~5 s"), sounds. Photos welcome (crop anything personal).
+    validations:
+      required: true
+  - type: textarea
+    id: after
+    attributes:
+      label: State afterwards
+      description: Does it still boot? Did you restore stock? How?
+  - type: dropdown
+    id: level
+    attributes:
+      label: Evidence level of your main claim
+      options:
+        - PROVEN_PHYSICAL (seen on the device)
+        - SUPPORTED_INFERENCE
+        - UNVERIFIED

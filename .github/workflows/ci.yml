@@ -1,0 +1,68 @@
+name: ci
+
+# No device access and no proprietary inputs: only the payload build
+# (no --stock) and the host tests run here. CI never publishes binaries.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Host tests (fictional fixture DBROOT)
+        run: python tests/run_host_tests.py
+
+  payload-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Arm GNU Toolchain 14.2.Rel1
+        run: |
+          set -euo pipefail
+          url=https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi.tar.xz
+          curl -fsSL "$url" -o tc.tar.xz
+          mkdir -p "$RUNNER_TEMP/tc"
+          tar -xf tc.tar.xz -C "$RUNNER_TEMP/tc" --strip-components=1
+          echo "$RUNNER_TEMP/tc/bin" >> "$GITHUB_PATH"
+      - name: Build NOVA payload (no stock image)
+        run: |
+          arm-none-eabi-gcc --version | head -1
+          python tools/host/build_firmware.py | tee build.log
+      - name: Report reproducibility against the AG7 Final v2 payload
+        run: |
+          expected=225f0e6361ba821de6feedd04c63af6e3ea798f2f6c70006c6e30595914ad555
+          actual=$(sha256sum build/fw/nova_fw.bin | cut -d' ' -f1)
+          echo "expected $expected"
+          echo "actual   $actual"
+          if [ "$expected" = "$actual" ]; then echo "byte-identical"; else echo "::notice::payload differs from the published AG7 Final v2 hash (expected if src/ changed)"; fi
+
+  hygiene:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No firmware images or databases tracked
+        run: |
+          set -euo pipefail
+          bad=$(git ls-files | grep -Ei '\.(bin|up|img|hex|elf|db|dump)$' || true)
+          if [ -n "$bad" ]; then echo "Forbidden files tracked:"; echo "$bad"; exit 1; fi
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

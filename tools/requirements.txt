@@ -1,0 +1,4 @@
+# Only needed for tools/analysis/ (disassembly helpers) and fw_triage's entropy map.
+# Building, packaging and the host tests use the Python standard library only.
+capstone>=5.0
+numpy>=1.24

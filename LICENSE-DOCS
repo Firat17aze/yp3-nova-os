@@ -1,0 +1,19 @@
+Documentation licence
+
+The documentation in this repository - every Markdown file (including docs/
+and research/), the diagrams embedded in it, and the simulator screenshots in
+assets/ - is licensed under the Creative Commons Attribution 4.0 International
+licence (CC BY 4.0).
+
+Copyright (c) 2026 victormrreis and the YP3 NOVA OS contributors
+
+You are free to share and adapt the material for any purpose, provided you
+give appropriate credit, link to the licence, and indicate if changes were
+made.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:         https://creativecommons.org/licenses/by/4.0/
+
+Short quotations of vendor strings and a few instructions from the stock
+firmware appear in the documentation for interoperability purposes; they are
+not covered by this licence and remain the property of their owners.

@@ -1,0 +1,32 @@
+name: Bug (host code, tools, simulator, docs)
+description: Something wrong that can be reproduced without the device
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For results from a real player, use the **Hardware test report** template instead.
+        Do not attach firmware dumps, packages, DBROOT files or anything with personal data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, expected vs actual result.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      placeholder: git rev-parse --short HEAD
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, compiler versions (gcc, arm-none-eabi-gcc), Python.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Redact local paths with your user name.
+      render: text

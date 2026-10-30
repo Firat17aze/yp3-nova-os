@@ -1,0 +1,40 @@
+# Build output (may contain stock firmware when --stock is used)
+build/
+*.o
+*.a
+*.elf
+*.map
+*.nm
+*.exe
+*.pdb
+*.obj
+__pycache__/
+*.pyc
+
+# Never commit firmware images, dumps, packages or extracted partitions
+*.bin
+*.up
+*.img
+*.hex
+*.uf2
+*.dump
+dumps/
+dump*/
+readback*/
+evidence/
+
+# Never commit the player's music database or card backups
+DBROOT/
+*.db
+backup*/
+
+# Local tooling / editors / secrets
+.vscode/
+.idea/
+*.code-workspace
+.env
+.env.*
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,38 @@
+name: Reverse-engineering finding
+description: Share or question a finding about the stock firmware or hardware
+labels: ["reverse-engineering"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe addresses and behaviour in your own words. Short instruction excerpts are fine;
+        do not paste large disassembly listings or any part of the firmware image.
+  - type: textarea
+    id: claim
+    attributes:
+      label: Finding
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and evidence
+      description: How you found it (tools, addresses, byte comparisons, physical observation).
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Evidence level
+      options:
+        - PROVEN_PHYSICAL
+        - PROVEN_BINARY
+        - SUPPORTED_INFERENCE
+        - UNVERIFIED
+        - DISPROVEN (contradicts the docs)
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Affected documentation page

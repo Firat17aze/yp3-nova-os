@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Start here - current development status
+    url: https://github.com/victormrreis/yp3-nova-os/blob/main/docs/CURRENT_STATUS.md
+    about: What works, what does not, and the open hypotheses.
+  - name: Report a security or privacy problem privately
+    url: https://github.com/victormrreis/yp3-nova-os/security/advisories/new
+    about: For committed personal data or tools that could harm users.
